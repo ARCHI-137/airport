@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Рейсы — AirPort{% endblock %}
+{% block content %}
+<h1>✈ Доступные рейсы</h1>
+
+<form class="search-bar" method="get" action="/flights">
+    <input type="text" name="origin" placeholder="Откуда" value="{{ origin or '' }}">
+    <input type="text" name="destination" placeholder="Куда" value="{{ destination or '' }}">
+    <input type="date" name="date" value="{{ date or '' }}">
+    <button type="submit" class="btn">Найти</button>
+</form>
+
+{% for flight in flights %}
+<div class="card">
+    <div>
+        <div class="flight-route">{{ flight.origin }} → {{ flight.destination }}</div>
+        <div class="flight-info">
+            Рейс: <b>{{ flight.flight_number }}</b> &nbsp;|&nbsp;
+            Вылет: {{ flight.departure_time.strftime('%d.%m.%Y %H:%M') }} &nbsp;|&nbsp;
+            Прилёт: {{ flight.arrival_time.strftime('%H:%M') }}
+        </div>
+        <div class="seats">Свободных мест: {{ flight.seats_available }}</div>
+    </div>
+    <div style="text-align:right">
+        <div class="price">{{ flight.price }} ₽</div>
+        <a href="/flights/{{ flight.id }}" class="btn" style="display:inline-block; margin-top:0.5rem">Подробнее</a>
+    </div>
+</div>
+{% else %}
+<p>Рейсов не найдено</p>
+{% endfor %}
+{% endblock %}

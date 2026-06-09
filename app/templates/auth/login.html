@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<h1>Вход</h1>
+{% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+{% endif %}
+<div class="form-card">
+    <form method="post" action="/auth/login">
+        <div class="field">
+            <label>Email</label>
+            <input type="email" name="email" required>
+        </div>
+        <div class="field">
+            <label>Пароль</label>
+            <input type="password" name="password" required>
+        </div>
+        <button type="submit" class="btn">Войти</button>
+        <p style="margin-top:1rem">Нет аккаунта? <a href="/auth/register">Зарегистрироваться</a></p>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Рейс {{ flight.flight_number }}{% endblock %}
+{% block content %}
+<h1>Рейс {{ flight.flight_number }}</h1>
+
+<div class="card" style="flex-direction: column; align-items: flex-start; gap: 0.5rem;">
+    <div class="flight-route">{{ flight.origin }} → {{ flight.destination }}</div>
+    <div class="flight-info">Вылет: {{ flight.departure_time.strftime('%d.%m.%Y %H:%M') }}</div>
+    <div class="flight-info">Прилёт: {{ flight.arrival_time.strftime('%d.%m.%Y %H:%M') }}</div>
+    <div class="flight-info">Свободных мест: {{ flight.seats_available }} из {{ flight.seats_total }}</div>
+    <div class="price" style="margin-top:0.5rem">{{ flight.price }} ₽</div>
+</div>
+
+<h2 style="margin: 1.5rem 0 1rem">Купить билет</h2>
+
+{% if not user %}
+    <div class="alert alert-error">
+        Чтобы купить билет, нужно <a href="/auth/login">войти</a> или <a href="/auth/register">зарегистрироваться</a>
+    </div>
+{% else %}
+    <div class="form-card">
+        <p style="margin-bottom:1rem">Вы вошли как: <b>{{ user.first_name }} {{ user.last_name }}</b></p>
+        <form method="post" action="/flights/{{ flight.id }}/buy">
+            <div class="field">
+                <label>Номер паспорта</label>
+                <input type="text" name="passport_number" required>
+            </div>
+            <button type="submit" class="btn btn-green">Купить билет</button>
+        </form>
+    </div>
+{% endif %}
+{% endblock %}

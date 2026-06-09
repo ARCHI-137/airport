@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Мои билеты — AirPort{% endblock %}
+{% block content %}
+<h1>🎫 Мои билеты</h1>
+
+{% if not user %}
+    <div class="alert alert-error">
+        Чтобы увидеть билеты, нужно <a href="/auth/login">войти</a>
+    </div>
+{% else %}
+    {% if not tickets %}
+        <div class="alert alert-error">У вас пока нет билетов</div>
+    {% endif %}
+
+    {% for ticket, flight, passenger in tickets %}
+    <div class="card">
+        <div>
+            <div class="flight-route">{{ flight.origin }} → {{ flight.destination }}</div>
+            <div class="flight-info">
+                Рейс: <b>{{ flight.flight_number }}</b> &nbsp;|&nbsp;
+                Вылет: {{ flight.departure_time.strftime('%d.%m.%Y %H:%M') }}
+            </div>
+            <div class="flight-info">
+                Пассажир: {{ passenger.first_name }} {{ passenger.last_name }}
+            </div>
+            <div class="flight-info">Паспорт: {{ passenger.passport_number }}</div>
+        </div>
+        <div style="text-align:right">
+            <div class="price">{{ flight.price }} €</div>
+            {% if ticket.is_paid %}
+                <span style="color:#2e7d32; font-weight:bold">✔ Оплачен</span>
+            {% else %}
+                <span style="color:#c62828">✘ Не оплачен</span>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+{% endif %}
+{% endblock %}
